@@ -1,0 +1,327 @@
+/* =============================================
+   글로벌AI로봇협회 - 전역 스타일
+   ============================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;900&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =============================================
+   CSS 변수 (디자인 토큰)
+   ============================================= */
+:root {
+  --bg-primary:   #07070E;
+  --bg-secondary: #0D0D1A;
+  --bg-elevated:  #13131F;
+  --border:       rgba(255, 255, 255, 0.07);
+  --border-blue:  rgba(59, 130, 246, 0.4);
+  --text-primary: #EEEEF8;
+  --text-secondary:#7070A0;
+  --text-dim:     #3D3D60;
+  --accent:       #3B82F6;
+  --accent-lt:    #60A5FA;
+  --accent-glow:  rgba(59, 130, 246, 0.2);
+  --sidebar-w:    260px;
+  --topnav-h:     60px;
+  --radius:       14px;
+  --radius-lg:    20px;
+}
+
+/* =============================================
+   기본 스타일 리셋
+   ============================================= */
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Noto Sans KR', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* =============================================
+   스크롤바 커스텀
+   ============================================= */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+::-webkit-scrollbar-thumb {
+  background: #2D2D4A;
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* =============================================
+   선택 영역 스타일
+   ============================================= */
+::selection {
+  background: rgba(59, 130, 246, 0.3);
+  color: #fff;
+}
+
+/* =============================================
+   글라스모피즘 유틸리티
+   ============================================= */
+@layer components {
+  /* 기본 글래스 카드 */
+  .glass {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+
+  /* 진한 글래스 카드 */
+  .glass-strong {
+    background: rgba(13, 13, 26, 0.8);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+
+  /* 블루 엑센트 글래스 */
+  .glass-blue {
+    background: rgba(59, 130, 246, 0.06);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(59, 130, 246, 0.2);
+    border-radius: var(--radius);
+  }
+
+  /* 기본 버튼 */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-6 py-3 rounded-xl font-medium text-white
+           bg-blue-600 hover:bg-blue-500 
+           transition-all duration-200
+           hover:shadow-[0_0_20px_rgba(59,130,246,0.4)];
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-6 py-3 rounded-xl font-medium
+           text-blue-400 border border-blue-500/30
+           hover:border-blue-500/60 hover:bg-blue-500/10
+           transition-all duration-200;
+  }
+
+  /* 그리드 배경 패턴 */
+  .bg-grid {
+    background-image: 
+      linear-gradient(rgba(59, 130, 246, 0.04) 1px, transparent 1px),
+      linear-gradient(to right, rgba(59, 130, 246, 0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  /* 그라디언트 텍스트 */
+  .text-gradient {
+    background: linear-gradient(135deg, #fff 30%, var(--accent-lt) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-blue {
+    background: linear-gradient(135deg, var(--accent-lt) 0%, #A78BFA 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* 글로우 효과 */
+  .glow-blue {
+    box-shadow: 0 0 30px rgba(59, 130, 246, 0.2),
+                0 0 60px rgba(59, 130, 246, 0.1);
+  }
+
+  .glow-blue-sm {
+    box-shadow: 0 0 15px rgba(59, 130, 246, 0.3);
+  }
+
+  /* 구분선 */
+  .divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--border), transparent);
+  }
+
+  /* 카드 호버 효과 */
+  .card-hover {
+    @apply transition-all duration-300
+           hover:border-blue-500/30
+           hover:-translate-y-1;
+  }
+  .card-hover:hover {
+    background: rgba(59, 130, 246, 0.05);
+    box-shadow: 0 8px 40px rgba(59, 130, 246, 0.1);
+  }
+}
+
+/* =============================================
+   배경 빛 효과 (히어로 섹션)
+   ============================================= */
+.hero-glow::before {
+  content: '';
+  position: absolute;
+  top: -200px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 800px;
+  height: 600px;
+  background: radial-gradient(ellipse, rgba(59, 130, 246, 0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-glow::after {
+  content: '';
+  position: absolute;
+  bottom: -100px;
+  right: -100px;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(ellipse, rgba(139, 92, 246, 0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* =============================================
+   타이핑 커서 애니메이션
+   ============================================= */
+.typing-cursor {
+  display: inline-block;
+  width: 3px;
+  height: 1.1em;
+  background: var(--accent);
+  margin-left: 3px;
+  vertical-align: middle;
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+/* =============================================
+   로딩 스피너
+   ============================================= */
+.spinner {
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* =============================================
+   파티클/스캔 라인 효과
+   ============================================= */
+.scan-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(to right, transparent, rgba(59, 130, 246, 0.6), transparent);
+  animation: scan 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes scan {
+  0%   { top: 0%; opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+
+/* =============================================
+   AI 채팅 인터페이스 스타일
+   ============================================= */
+.chat-bubble-user {
+  background: rgba(59, 130, 246, 0.15);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  border-radius: 18px 18px 4px 18px;
+}
+
+.chat-bubble-ai {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  border-radius: 18px 18px 18px 4px;
+}
+
+/* =============================================
+   반응형 유틸리티
+   ============================================= */
+.main-content {
+  margin-left: var(--sidebar-w);
+  margin-top: var(--topnav-h);
+  min-height: calc(100vh - var(--topnav-h));
+  transition: margin-left 0.3s ease;
+}
+
+@media (max-width: 1024px) {
+  .main-content {
+    margin-left: 0;
+  }
+}
+
+/* 모바일 최적화 */
+@media (max-width: 640px) {
+  html { font-size: 15px; }
+  .hero-glow::before {
+    width: 400px;
+    height: 300px;
+  }
+}
+
+/* =============================================
+   페이지 전환 애니메이션
+   ============================================= */
+.page-enter {
+  animation: pageEnter 0.4s ease-out forwards;
+}
+
+@keyframes pageEnter {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* =============================================
+   사이드바 스타일
+   ============================================= */
+.sidebar-link {
+  @apply flex items-center gap-3 px-3 py-2.5 rounded-xl
+         text-sm font-medium text-[#7070A0]
+         transition-all duration-200
+         hover:text-white hover:bg-white/5;
+}
+
+.sidebar-link.active {
+  @apply text-white bg-blue-500/15 border border-blue-500/20;
+  color: #fff;
+}
+
+.sidebar-link.active svg {
+  color: #3B82F6;
+}
